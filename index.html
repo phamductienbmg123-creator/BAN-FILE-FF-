@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TKING MODZ</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:black;
+    color:white;
+    text-align:center;
+    line-height:1.8;
+}
+
+/* Loading */
+
+#loading{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    cursor:pointer;
+}
+
+/* Rainbow */
+
+@keyframes rainbow{
+    0%{color:red;}
+    20%{color:orange;}
+    40%{color:yellow;}
+    60%{color:lime;}
+    80%{color:cyan;}
+    100%{color:magenta;}
+}
+
+.loadingText{
+    font-size:34px;
+    font-weight:bold;
+    animation:rainbow 2s linear infinite;
+}
+
+/* Banner */
+
+.banner{
+    width:100%;
+    white-space:nowrap;
+    overflow:hidden;
+    background:#111;
+    padding:12px 0;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.banner span{
+    display:inline-block;
+    padding-left:100%;
+    animation:run 12s linear infinite;
+}
+
+@keyframes run{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-100%);}
+}
+
+/* Nội dung */
+
+.container{
+    display:none;
+    padding:20px;
+}
+
+.title{
+    font-size:28px;
+    font-weight:bold;
+    color:#00ff99;
+    margin:20px 0;
+}
+
+.section{
+    margin:20px auto;
+    max-width:700px;
+    padding:15px;
+    border:1px solid #00ff99;
+    border-radius:10px;
+    background:#111;
+}
+
+.item{
+    margin:8px 0;
+}
+
+button{
+    background:#00ff99;
+    color:black;
+    border:none;
+    padding:12px 20px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.8;
+}
+
+#copied{
+    display:none;
+    color:lime;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+
+<div id="loading">
+    <div class="loadingText">NHẤN VÔ ĐỂ VÀO WEB</div>
+</div>
+
+<!-- Nhạc -->
+
+<audio id="music" loop preload="auto">
+    <source src="https://files.catbox.moe/2gjlgv.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Nội dung -->
+
+<div class="container" id="main">
+
+    <div class="banner">
+        <span>
+        👑 FILE VIP – AUTO ĐỎ – ANTIBAND – TKING MODZ – HỖ TRỢ NHANH – UY TÍN – GIÁ RẺ 👑
+        </span>
+    </div>
+
+    <div class="title">
+        👑 FILE - AUTO ĐỎ - VIP - ANTIBAND 👑
+    </div>
+
+    <div class="section">
+
+        <div class="item">⚔️ HỖ TRỢ GAME • TỐI ƯU TRẢI NGHIỆM ⚔️</div>
+
+        <div class="item">💎 BẢNG GIÁ DỊCH VỤ 💎</div>
+        <div class="item">🍎 iOS: Giá cao hơn Android</div>
+
+        <div class="item">🔥 AIMLOCK GÓI CƠ BẢN 🔥</div>
+        <div class="item">Aimlock V1 ➝ 50.000đ</div>
+        <div class="item">Aimlock V2 ➝ 100.000đ</div>
+        <div class="item">Aimlock V3 ➝ 150.000đ</div>
+
+        <div class="item">⚡ AIMLOCK GÓI NÂNG CAO ⚡</div>
+        <div class="item">Aimlock V4 ➝ 200.000đ</div>
+        <div class="item">Aimlock V5 ➝ 300.000đ</div>
+
+        <div class="item">👑 AIM NECK CAO CẤP 👑</div>
+        <div class="item">Aim Cổ ➝ 350.000đ</div>
+        <div class="item">Aim Cổ Vip ➝ 450.000đ</div>
+
+        <div class="item">⚙️ REGEDIT ➝ 500.000đ – 980.000đ</div>
+
+        <div class="item">💻 RIÊNG MÁY ➝ 900.000đ – 1.200.000đ</div>
+
+    </div>
+
+    <div class="section">
+
+        <button onclick="copyZalo()">📱 COPY SỐ ZALO</button>
+
+        <div id="copied">
+            ✔ Đã copy số Zalo gửi kết bạn và nhắn tôi
+        </div>
+
+        <br><br>
+
+        <a href="https://www.facebook.com/share/1E2GHF4Y4s/" target="_blank">
+            <button>🌐 LIÊN HỆ FACEBOOK</button>
+        </a>
+
+    </div>
+
+    <div class="section">
+        🔥 TKING MODZ 🔥<br>
+        💀 MÁY CẤU HÌNH CÀNG CAO – HIỆU QUẢ CÀNG MẠNH 💀
+    </div>
+
+</div>
+
+<script>
+
+const loading = document.getElementById("loading");
+const music = document.getElementById("music");
+const main = document.getElementById("main");
+
+loading.addEventListener("click", function(){
+
+    loading.style.display = "none";
+    main.style.display = "block";
+
+    music.currentTime = 0;
+
+    music.play().catch(() => {
+
+        document.addEventListener("click", () => {
+            music.play();
+        }, {once:true});
+
+    });
+
+});
+
+function copyZalo(){
+
+    navigator.clipboard.writeText("0366472732");
+
+    let msg = document.getElementById("copied");
+
+    msg.style.display = "block";
+
+    setTimeout(() => {
+        msg.style.display = "none";
+    }, 4000);
+
+}
+
+</script>
+
+</body>
+</html>
